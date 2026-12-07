@@ -37,6 +37,13 @@ jobs:
         working-directory: app/frontend
         run: python -m pytest -q tests
 
+      - name: Build backend Docker
+        run: docker build -t url-shortener-backend:ci ./app/backend
+
+      - name: Build frontend Docker
+        run: docker build -t url-shortener-frontend:ci ./app/frontend
+
+
       - name: Revisar calidad con Ruff
         run: python -m ruff check app
 
