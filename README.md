@@ -335,3 +335,13 @@ incluye revisiones adicionales a las de la tabla. Sacar 100 en el autocalificado
 garantiza la nota final.
 
 Al terminar la evaluación, el proyecto se borra (sección 5).
+
+
+## Uso de herramientas de inteligencia artificial
+
+Durante el desarrollo del proyecto se utilizaron herramientas de inteligencia artificial como apoyo al proceso de implementación y documentación:
+
+- **GitHub Copilot:** se utilizó para analizar el README del proyecto, identificar los requisitos de la actividad y proponer un flujo de trabajo para organizar las tareas de desarrollo.
+- **ChatGPT:** se utilizó como apoyo para comprender y ejecutar comandos de consola, configurar Terraform y Google Cloud, resolver inconvenientes durante el despliegue y orientar la configuración del pipeline de GitHub Actions.
+
+Las herramientas de IA se utilizaron como asistentes de apoyo. Las decisiones de implementación, ejecución de comandos, pruebas, validación de resultados y revisión de la infraestructura fueron realizadas por el desarrollador, quien verificó los resultados obtenidos.
