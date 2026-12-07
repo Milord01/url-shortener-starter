@@ -1,0 +1,5 @@
+project_id = "proyecto-acortador-517004"
+
+# URLs completas una vez que existan las imagenes Docker en Artifact Registry.
+backend_image  = "us-central1-docker.pkg.dev/proyecto-acortador-517004/url-shortener/backend:latest"
+frontend_image = "us-central1-docker.pkg.dev/proyecto-acortador-517004/url-shortener/frontend:latest"
