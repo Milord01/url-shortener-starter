@@ -345,3 +345,27 @@ Durante el desarrollo del proyecto se utilizaron herramientas de inteligencia ar
 - **ChatGPT:** se utilizó como apoyo para comprender y ejecutar comandos de consola, configurar Terraform y Google Cloud, resolver inconvenientes durante el despliegue y orientar la configuración del pipeline de GitHub Actions.
 
 Las herramientas de IA se utilizaron como asistentes de apoyo. Las decisiones de implementación, ejecución de comandos, pruebas, validación de resultados y revisión de la infraestructura fueron realizadas por el desarrollador, quien verificó los resultados obtenidos.
+
+## NOTA:
+
+1. **Inicializar Terraform y crear el repositorio de Artifact Registry (junto con las APIs requeridas):**
+   ```bash
+   cd terraform
+   terraform init
+   terraform apply -target="google_artifact_registry_repository.images"
+
+2. **Autenticar Docker, construir y subir las imágenes (backend y frontend):(Desde la raíz del proyecto)**
+
+gcloud auth configure-docker us-central1-docker.pkg.dev
+
+docker build -t us-central1-docker.pkg.dev/proyecto-acortador-517004/url-shortener/backend:latest ./app/backend
+docker push us-central1-docker.pkg.dev/proyecto-acortador-517004/url-shortener/backend:latest
+
+docker build -t us-central1-docker.pkg.dev/proyecto-acortador-517004/url-shortener/frontend:latest ./app/frontend
+docker push us-central1-docker.pkg.dev/proyecto-acortador-517004/url-shortener/frontend:latest
+
+3. **Desplegar el resto de la infraestructura (Cloud SQL, Secret Manager, Cloud Run e IAM):**
+
+# Bash
+cd terraform
+terraform apply
